@@ -11,3 +11,7 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+  security:
+    user:
+      name: dev
+      password: 12345
