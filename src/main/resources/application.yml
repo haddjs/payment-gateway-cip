@@ -11,10 +11,6 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
-  security:
-    user:
-      name: dev
-      password: 12345
   cloud:
     openfeign:
       client:
@@ -28,3 +24,11 @@ clients:
     url: ${COREBANK_URL:http://localhost:8080}
   biller:
     url: ${BILLER_URL:http://localhost:8080}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:V47AMcjMhan6l+1wOqz72cvJEUk7kS5Iv/p69rO7bvg=}
+    expiration-minutes: 60
+  demo-client:
+    id: ${DEMO_CLIENT_ID:mobile-banking}
+    secret: ${DEMO_CLIENT_SECRET:demo-secret}
