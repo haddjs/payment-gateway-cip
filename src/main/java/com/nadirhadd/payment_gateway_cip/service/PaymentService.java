@@ -64,7 +64,7 @@ public class PaymentService {
             return fail(saved, debit != null && debit.message() != null ? debit.message() : "Debit failed");
         }
 
-        saved.setCorebankReference(debit.coreBankReference());
+        saved.setCorebankReference(debit.corebankReference());
 
         BillerPayResponse biller;
         try {
@@ -77,6 +77,10 @@ public class PaymentService {
         if (biller == null || !"SUCCESS".equalsIgnoreCase(biller.status())) {
             return fail(saved, biller != null && biller.message() != null ? biller.message() : "Biller failed");
         }
+
+        saved.setBillerReference(biller.billerReference());
+        saved.setStatus(TransactionStatus.SUCCESS);
+        transactionRepository.save(saved);
 
         return toResponse(saved, null);
     }
