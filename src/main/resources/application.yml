@@ -2,7 +2,7 @@ spring:
   application:
     name: payment-gateway-cip
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/payment-gateway}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/payment_gateway}
     username: ${DB_USER:seraph1m}
     password: ${DB_PASSWORD:admin123}
   jpa:

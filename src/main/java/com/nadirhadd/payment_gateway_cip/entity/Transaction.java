@@ -67,6 +67,7 @@ public class Transaction {
         this.amount = amount;
         this.account = account;
         this.currency = currency;
+        this.paymentMethod = paymentMethod;
         this.status = TransactionStatus.PENDING;
     }
 
