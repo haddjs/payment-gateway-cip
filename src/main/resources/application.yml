@@ -15,3 +15,16 @@ spring:
     user:
       name: dev
       password: 12345
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 5000
+
+clients:
+  corebank:
+    url: ${COREBANK_URL:http://localhost:8080}
+  biller:
+    url: ${BILLER_URL:http://localhost:8080}
