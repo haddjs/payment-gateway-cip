@@ -22,6 +22,9 @@ public class MockCoreBankController {
     public DebitResponse debit(@RequestBody DebitRequest request) {
         log.info("Mock corebank debit: account={}, amount={}", request.account(), request.amount());
 
+        if (request.amount() == null || request.amount().compareTo(BigDecimal.ZERO) <= 0) {
+            return new DebitResponse(null, "FAILED", "Invalid amount");
+        }
         if (request.amount().compareTo(BALANCE_LIMIT) > 0) {
             return new DebitResponse(null, "FAILED", "Insufficient balance");
         }
