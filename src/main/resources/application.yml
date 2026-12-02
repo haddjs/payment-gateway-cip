@@ -3,8 +3,8 @@ spring:
     name: payment-gateway-cip
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5433/payment_gateway}
-    username: ${DB_USER:seraph1m}
-    password: ${DB_PASSWORD:admin123}
+    username: ${DB_USER:payment_user}
+    password: ${DB_PASSWORD:change_me}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -27,7 +27,7 @@ clients:
 
 security:
   jwt:
-    secret: ${JWT_SECRET:V47AMcjMhan6l+1wOqz72cvJEUk7kS5Iv/p69rO7bvg=}
+    secret: ${JWT_SECRET:change_me_to_a_long_random_value}
     expiration-minutes: 60
   demo-client:
     id: ${DEMO_CLIENT_ID:mobile-banking}
