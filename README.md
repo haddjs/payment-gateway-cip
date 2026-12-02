@@ -78,7 +78,17 @@ curl -X POST http://localhost:8080/api/payments \
   -d '{"orderId":"INV-12345","channel":"MOBILE_BANKING","amount":250000,
        "account":"1234567890","paymentMethod":"VIRTUAL_ACCOUNT"}'
 ```
-On Windows PowerShell use `curl.exe`.
+**Windows PowerShell:**
+```powershell
+$token = (Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/auth/token `
+  -ContentType "application/json" `
+  -Body '{"clientId":"mobile-banking","clientSecret":"demo-secret"}').access_token
+
+Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/payments `
+  -Headers @{ Authorization = "Bearer $token" } `
+  -ContentType "application/json" `
+  -Body '{"orderId":"INV-12345","channel":"MOBILE_BANKING","amount":250000,"account":"1234567890","paymentMethod":"VIRTUAL_ACCOUNT"}'
+```
 
 ## API
 | Method | Path | Auth | Description |
@@ -333,5 +343,6 @@ Coverage report: `target/site/jacoco/index.html`.
 - A timeout from a downstream system ends as FAILED; a real system would keep
   PENDING and reconcile.
 - A repeated orderId with a different body returns the original transaction unchanged; a stricter design would answer 409 when the payload differs.
+- The failure message is returned in the response but not stored, so a replayed or fetched FAILED transaction shows the status without the message.
 - No retry or circuit breaker, and no Kafka events yet.
 - The failure message is returned in the response but not stored.
