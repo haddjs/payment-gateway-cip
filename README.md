@@ -7,7 +7,7 @@ Aggregator, stores the result and returns it to the channel.
 
 ## Tech stack
 Java 21, Spring Boot 4.2, Spring Security (OAuth2 resource server, JWT/HS256),
-Spring Data JPA (Hibernate), PostgreSQL 16, Flyway, OpenFeign,
+Spring Data JPA (Hibernate), PostgreSQL 16, Flyway, OpenFeign, springdoc-openapi (Swagger UI)
 JUnit 5, Mockito, Testcontainers, JaCoCo.
 
 ## Architecture
@@ -89,6 +89,10 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/payments `
   -ContentType "application/json" `
   -Body '{"orderId":"INV-12345","channel":"MOBILE_BANKING","amount":250000,"account":"1234567890","paymentMethod":"VIRTUAL_ACCOUNT"}'
 ```
+
+**Interactive API documentation (Swagger UI)**
+<br>
+http://localhost:8080/swagger-ui/index.html. Call POST /api/auth/token, click Authorize, and paste the token.
 
 ## API
 | Method | Path | Auth | Description |
@@ -318,7 +322,7 @@ Docker must be running (the integration test starts PostgreSQL with Testcontaine
 This runs the unit tests (service, controllers, mock endpoints, helpers) and an
 end-to-end integration test (real PostgreSQL, JWT, and the Feign calls to the
 mock endpoints). It then enforces a minimum of 70% line coverage with JaCoCo;
-the build fails below that. Current line coverage is about 89%.
+the build fails below that. Current line coverage is about 91%.
 
 Coverage report: `target/site/jacoco/index.html`.
 `./mvnw test` runs the tests without the coverage check.
@@ -343,6 +347,5 @@ Coverage report: `target/site/jacoco/index.html`.
 - A timeout from a downstream system ends as FAILED; a real system would keep
   PENDING and reconcile.
 - A repeated orderId with a different body returns the original transaction unchanged; a stricter design would answer 409 when the payload differs.
-- The failure message is returned in the response but not stored, so a replayed or fetched FAILED transaction shows the status without the message.
 - No retry or circuit breaker, and no Kafka events yet.
 - The failure message is returned in the response but not stored.

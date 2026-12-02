@@ -1,6 +1,11 @@
 package com.nadirhadd.payment_gateway_cip.controller;
 
 import com.nadirhadd.payment_gateway_cip.dto.request.TokenRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -21,6 +26,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 
+@Tag(name = "Authentication")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -39,6 +45,14 @@ public class AuthController {
         this.demoClientSecret = demoClientSecret;
         this.expirationMinutes = expirationMinutes;
     }
+
+    @Operation(summary = "Get a demo access token")
+    @SecurityRequirements
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Get generated token"),
+            @ApiResponse(responseCode = "401", description = "Wrong credentials"),
+            @ApiResponse(responseCode = "400", description = "Empty field")
+    })
 
     @PostMapping("/token")
     public Map<String, String> token(@Valid @RequestBody TokenRequest request) {

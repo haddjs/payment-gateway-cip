@@ -59,7 +59,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiError> handleConflict(DataIntegrityViolationException ex,
                                                   HttpServletRequest request) {
-        log.error("Unhandled exception on {}", request.getRequestURI(), ex);
+        log.warn("Data integrity violation on {}", request.getRequestURI(), ex);
         ApiError body = new ApiError(Instant.now(), 409, "Conflict",
                 "Transaction already exists", request.getRequestURI(), null);
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
