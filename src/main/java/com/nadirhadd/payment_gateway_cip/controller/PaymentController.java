@@ -4,6 +4,7 @@ package com.nadirhadd.payment_gateway_cip.controller;
 import com.nadirhadd.payment_gateway_cip.dto.request.PaymentRequest;
 import com.nadirhadd.payment_gateway_cip.dto.response.PaymentResponse;
 import com.nadirhadd.payment_gateway_cip.service.PaymentService;
+import com.nadirhadd.payment_gateway_cip.util.TransactionIds;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +28,7 @@ public class PaymentController {
     }
 
     @GetMapping("/{id}")
-    public PaymentResponse get(@PathVariable UUID id) {
-        return paymentService.getPayment(id);
+    public PaymentResponse get(@PathVariable String id) {
+        return paymentService.getPayment(TransactionIds.parse(id));
     }
 }

@@ -12,6 +12,7 @@ import com.nadirhadd.payment_gateway_cip.entity.Transaction;
 import com.nadirhadd.payment_gateway_cip.enums.TransactionStatus;
 import com.nadirhadd.payment_gateway_cip.repository.TransactionRepository;
 import com.nadirhadd.payment_gateway_cip.exceptions.TransactionNotFoundException;
+import com.nadirhadd.payment_gateway_cip.util.TransactionIds;
 import feign.FeignException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -92,7 +93,7 @@ public class PaymentService {
 
     private PaymentResponse toResponse(Transaction t, String message) {
         return new PaymentResponse(
-                t.getId(),
+                TransactionIds.format(t.getId()),
                 t.getOrderId(),
                 t.getStatus(),
                 t.getCorebankReference(),

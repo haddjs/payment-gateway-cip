@@ -61,7 +61,10 @@ class PaymentFlowIntegrationTest {
 
     @Test
     void payment_withoutToken_returns401() {
-        assertEquals(401, postPayment(null, "IT-1000", 250000).getStatusCode().value());
+        ResponseEntity<Map> response = postPayment(null, "IT-1000", 250000);
+        assertEquals(401, response.getStatusCode().value());
+        assertEquals(401, response.getBody().get("status"));
+        assertEquals("Unauthorized", response.getBody().get("error"));
     }
 
     @Test

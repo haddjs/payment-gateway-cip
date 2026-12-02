@@ -162,6 +162,4 @@ class PaymentServiceTest {
         when(transactionRepository.findById(id)).thenReturn(Optional.empty());
         assertThrows(TransactionNotFoundException.class, () -> paymentService.getPayment(id));
     }
-
-
 }

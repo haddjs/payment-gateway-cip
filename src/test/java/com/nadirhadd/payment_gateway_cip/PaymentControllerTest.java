@@ -40,7 +40,8 @@ class PaymentControllerTest {
 
     @Test
     void create_validRequest_returns201() throws Exception {
-        PaymentResponse response = new PaymentResponse(UUID.randomUUID(), "INV-1",
+        UUID id = UUID.randomUUID();
+        PaymentResponse response = new PaymentResponse("TX" + id, "INV-1",
                 TransactionStatus.PENDING, null, null, null);
         when(paymentService.createPayment(any())).thenReturn(response);
 
@@ -92,12 +93,12 @@ class PaymentControllerTest {
     @Test
     void createPayment_existingId_returns200() throws Exception {
         UUID id = UUID.randomUUID();
-        PaymentResponse response = new PaymentResponse(id, "INV-1", TransactionStatus.PENDING, null, null, null);
+        PaymentResponse response = new PaymentResponse("TX" + id, "INV-1", TransactionStatus.PENDING, null, null, null);
         when(paymentService.getPayment(id)).thenReturn(response);
 
-        mockMvc.perform(get("/api/payments/{id}", id))
+        mockMvc.perform(get("/api/payments/{id}", "TX" + id))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.transactionId").value(id.toString()))
+                .andExpect(jsonPath("$.transactionId").value("TX" + id))
                 .andExpect(jsonPath("$.orderId").value("INV-1"))
                 .andExpect(jsonPath("$.status").value("PENDING"));
     }
