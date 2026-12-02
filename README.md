@@ -78,7 +78,7 @@ curl -X POST http://localhost:8080/api/payments \
   -d '{"orderId":"INV-12345","channel":"MOBILE_BANKING","amount":250000,
        "account":"1234567890","paymentMethod":"VIRTUAL_ACCOUNT"}'
 ```
-**Windows PowerShell:**
+**Using Windows PowerShell:**
 ```powershell
 $token = (Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/auth/token `
   -ContentType "application/json" `
